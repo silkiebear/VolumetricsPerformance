@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- VolumetricsPerformance KSP plugin (GPL-3.0-or-later). SDK-style project, .NET Framework 4.7.2 (KSP 1.12.5, Unity 2019.4 Mono).
+       Owner's VM: build with tools\build.ps1 (offline restore). Anyone else: see README.md, section "Building from source":
+       dotnet build -c Release -p:KspRefs="<your KSP folder>\KSP_x64_Data\Managed" -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>VolumetricsPerformance</AssemblyName>
+    <RootNamespace>VolumetricsPerformance</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+    <Version>0.3.0</Version>
+    <AssemblyVersion>0.3.0.0</AssemblyVersion>
+    <FileVersion>0.3.0.0</FileVersion>
+    <OutputType>Library</OutputType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <Deterministic>true</Deterministic>
+    <DebugType>portable</DebugType>
+    <!-- Folder of the KSP and Unity DLLs. Default: the owner's private project tree. Override with -p:KspRefs=... -->
+    <KspRefs Condition="'$(KspRefs)' == ''">$(MSBuildProjectDirectory)\..\..\refs\original-refs\KSP_x64_Data\Managed</KspRefs>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Reference assemblies for net472 without a Developer Pack. Owner's VM: from the offline feed C:\nuget-local; elsewhere restored from nuget.org. -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Game assemblies: compile against them, never copy them (Private=false). Missing optional modules give warning MSB3245, not an error. -->
+    <Reference Include="Assembly-CSharp"><HintPath>$(KspRefs)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp-firstpass"><HintPath>$(KspRefs)\Assembly-CSharp-firstpass.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(KspRefs)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(KspRefs)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(KspRefs)\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(KspRefs)\UnityEngine.InputLegacyModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(KspRefs)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(KspRefs)\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(KspRefs)\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <!-- Needed only for overload resolution: ApplicationLauncher.AddModApplication has an overload taking Animator. Not used at run time. -->
+    <Reference Include="UnityEngine.AnimationModule"><HintPath>$(KspRefs)\UnityEngine.AnimationModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

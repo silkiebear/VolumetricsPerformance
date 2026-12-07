@@ -1,0 +1,13 @@
+# VolumetricsPerformance repository (root = the project's app folder).
+# Build output
+src/bin/
+src/obj/
+# The built DLL is attached to GitHub releases, not committed.
+VolumetricsPerformance/Plugins/*.dll
+# User settings written by the plugin at run time.
+VolumetricsPerformance/PluginData/
+# Editor and OS clutter
+.vs/
+*.user
+Thumbs.db
+desktop.ini

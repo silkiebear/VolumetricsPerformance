@@ -1,0 +1,25 @@
+spec_version: v1.4
+identifier: VolumetricsPerformance
+name: Volumetrics Performance
+$kref: '#/ckan/github/silkiebear/VolumetricsPerformance'
+$vref: '#/ckan/ksp-avc'
+abstract: >-
+  One key or toolbar click hides the volumetric cloud effects (clouds, fog, rain,
+  snow, auroras, dust storms, lightning) of the planet in view, for frame rate and
+  for seeing the ground. Needs the volumetric EVE build of Volumetric Clouds V5.
+description: >-
+  Works only with the EVE Redux volumetric build that comes with Volumetric Clouds V5
+  (not available through CKAN). Tested with the cloud layers of Volumetric Clouds V5,
+  SpacePotato's Visual Enhancements (SPVE), SPVE_OPM and JOVE_LITE; other cloud
+  configs for that EVE build should work but are untested; older EVE versions are
+  untested. Left click on the toolbar button or Left Alt + the Equals key toggles;
+  right click opens the settings window (own key, keep clouds hidden). Performance
+  tuning patches for these cloud packs are planned.
+license: GPL-3.0
+tags:
+  - plugin
+  - graphics
+  - convenience
+install:
+  - find: VolumetricsPerformance
+    install_to: GameData
