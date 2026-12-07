@@ -16,6 +16,8 @@ description: >-
   right click opens the settings window (own key, keep clouds hidden). Performance
   tuning patches for these cloud packs are planned.
 license: GPL-3.0
+resources:
+  homepage: https://forum.kerbalspaceprogram.com/topic/232306-112x-volumetrics-performance-030/
 tags:
   - plugin
   - graphics

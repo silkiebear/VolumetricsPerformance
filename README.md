@@ -6,6 +6,8 @@ A Kerbal Space Program 1.12 plugin for players of **Volumetric Clouds V5** and t
 
 **Planned:** performance tuning patches for Volumetric Clouds V5, SPVE and SPVE_OPM that keep the look while costing less GPU time, and survive updates of those packs. See [Roadmap](#roadmap).
 
+**Support and discussion:** [KSP forum thread](https://forum.kerbalspaceprogram.com/topic/232306-112x-volumetrics-performance-030/). Bug reports also welcome as [GitHub issues](../../issues).
+
 ## Requirements
 
 - KSP 1.12.x
